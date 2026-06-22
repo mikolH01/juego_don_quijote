@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trivia: El Quijote de la Mancha</title>
+    <style>
+        /* ESTILOS VISUALES (Equivalente al Diseñador de App Inventor) */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f1ea;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .contenedor-trivia {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+        }
+        h1 {
+            color: #8b0000;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        .caja-pregunta {
+            background-color: #f9f9f9;
+            border-left: 5px solid #8b0000;
+            padding: 20px;
+            font-size: 18px;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            border-radius: 0 10px 10px 0;
+        }
+        .contenedor-botones {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-verdadero {
+            background-color: #2e7d32;
+            color: white;
+        }
+        .btn-verdadero:hover { background-color: #1b5e20; }
+        .btn-falso {
+            background-color: #c62828;
+            color: white;
+        }
+        .btn-falso:hover { background-color: #b71c1c; }
+        .btn-reiniciar {
+            background-color: #0277bd;
+            color: white;
+            width: 100%;
+        }
+        .btn-reiniciar:hover { background-color: #01579b; }
+        .marcador {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor-trivia">
+        <h1>Don Quijote de la Mancha</h1>
+        
+        <div id="etiqueta-pregunta" class="caja-pregunta">
+            Cargando pregunta...
+        </div>
+
+        <div id="bloque-respuestas" class="contenedor-botones">
+            <button class="btn-verdadero" onclick="evaluarRespuesta('VERDADERO')">VERDADERO</button>
+            <button class="btn-falso" onclick="evaluarRespuesta('FALSO')">FALSO</button>
+        </div>
+
+        <button class="btn-reiniciar" onclick="reiniciarJuego()">OTRO INTENTO</button>
+
+        <div id="marcador" class="marcador">
+            Pregunta: 1/10 | Aciertos: 0
+        </div>
+    </div>
+
+    <script>
+        // LÓGICA DE PROGRAMACIÓN (Equivalente a los Bloques Corregidos)
+        
+        // 1. REPOSITORIO DE DATOS (Variables Globales / Listas)
+        const listaPreguntas = [
+            "Don Quijote confundió molinos de viento con gigantes.",
+            "Sancho Panza era el caballo de Don Quijote.",
+            "El caballo de Don Quijote se llamaba Rocinante.",
+            "Don Quijote quería convertirse en un caballero andante.",
+            "Dulcinea del Toboso era una princesa real que vivía en un palacio.",
+            "Sancho Panza acompañaba a Don Quijote como su escudero.",
+            "Don Quijote luchó contra un dragón en el capítulo más famoso.",
+            "Don Quijote usaba una armadura vieja.",
+            "Sancho Panza intentaba hacer entrar en razón a Don Quijote.",
+            "Miguel de Cervantes escribió Don Quijote de la Mancha."
+        ];
+
+        const listaRespuestas = [
+            "VERDADERO",
+            "FALSO",
+            "VERDADERO",
+            "VERDADERO",
+            "FALSO",
+            "VERDADERO",
+            "FALSO",
+            "VERDADERO",
+            "VERDADERO",
+            "VERDADERO"
+        ];
+
+        let indice = 0; // En JavaScript los índices empiezan en 0
+        let aciertos = 0;
+
+        // 2. PROCEDIMIENTO: mostrarPregunta
+        function mostrarPregunta() {
+            if (indice < listaPreguntas.length) {
+                // Muestra la pregunta actual
+                document.getElementById("etiqueta-pregunta").innerText = listaPreguntas[indice];
+                // Actualiza el texto del marcador inferior
+                document.getElementById("marcador").innerText = `Pregunta: ${indice + 1}/${listaPreguntas.length} | Aciertos: ${aciertos}`;
+                // Asegura que los botones de respuesta se vean
+                document.getElementById("bloque-respuestas").style.display = "grid";
+            } else {
+                // FIN DEL JUEGO (Cuando el índice supera el tamaño de la lista)
+                document.getElementById("etiqueta-pregunta").innerText = `¡FELICIDADES HAS COMPLETADO TODO EL PUZLE! 🎉\nTu puntuación final es de ${aciertos} aciertos.`;
+                document.getElementById("marcador").innerText = "Juego Terminado";
+                // Oculta los botones de verdadero/falso al terminar
+                document.getElementById("bloque-respuestas").style.display = "none";
+            }
+        }
+
+        // 3. EVENTO: Al hacer clic en VERDADERO o FALSO
+        function evaluarRespuesta(respuestaUsuario) {
+            // Verifica si coincide con la lista de respuestas en la posición actual
+            if (listaRespuestas[indice] === respuestaUsuario) {
+                alert("¡Correcto! 🎉");
+                aciertos++;
+            } else {
+                alert("Incorrecto ❌");
+            }
+
+            // Incrementa el índice para pasar a la siguiente pregunta
+            indice++;
+            
+            // Llama al procedimiento para actualizar la interfaz
+            mostrarPregunta();
+        }
+
+        // 4. EVENTO: Al pulsar "OTRO INTENTO"
+        function reiniciarJuego() {
+            indice = 0;
+            aciertos = 0;
+            mostrarPregunta();
+        }
+
+        // INICIALIZACIÓN (Equivalente al Screen.Inicializar)
+        window.onload = function() {
+            reiniciarJuego();
+        };
+    </script>
+</body>
+</html>
